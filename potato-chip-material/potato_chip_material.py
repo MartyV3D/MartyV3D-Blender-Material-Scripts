@@ -65,7 +65,7 @@ L.new(flat.outputs["Vector"], bv.inputs["Vector"]); L.new(bv.outputs["Distance"]
 L.new(flat.outputs["Vector"], gv.inputs["Vector"]); L.new(gi.outputs["Seasoning Scale"], gv.inputs["Scale"]); L.new(gv.outputs["Distance"], gd.inputs[0]); L.new(gv.outputs["Color"], gs.inputs["Color"]); L.new(gs.outputs["Red"], gr.inputs[0]); L.new(gi.outputs["Seasoning Amount"], gr.inputs[1]); L.new(gd.outputs["Value"], gm.inputs[0]); L.new(gr.outputs["Value"], gm.inputs[1])
 L.new(gm.outputs["Value"], m3.inputs[0]); L.new(m2.outputs[2], m3.inputs[6]); L.new(gi.outputs["Seasoning Color"], m3.inputs[7]); L.new(m3.outputs[2], p.inputs["Base Color"]); L.new(gi.outputs["Oil"], p.inputs["Coat Weight"]); L.new(bb.outputs["Normal"], p.inputs["Coat Normal"])
 L.new(p.outputs["BSDF"], go.inputs["Shader"])
-m = bpy.data.materials.new("Potato Chip Material"); m.use_nodes = True; MN = m.node_tree.nodes; MN.clear()
+m = bpy.data.materials.new("Potato Chip Material"); _ = m.node_tree or setattr(m, "use_nodes", True); MN = m.node_tree.nodes; MN.clear()
 mo = MN.new("ShaderNodeOutputMaterial"); mo.location = (300, 0)
 g = MN.new("ShaderNodeGroup"); g.node_tree = ng; g.location = (0, 0); g.width = 220
 m.node_tree.links.new(g.outputs["Shader"], mo.inputs["Surface"])
